@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduate Pathway Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a confident L&D practitioner presenting a programme blueprint, calm and clear.
+   IDEA: the page behaves like a programme year planner handed to a Talent Management lead.
+   PICTURE: the 12-month pathway itself, an interactive phase stepper with a proportional time bar.
+   COLOUR and TYPE: Adina's personal brand, charcoal with a pink-to-amber gradient; Poppins throughout.
+   LAYOUT: dark title band holding the pathway, then light sections with a sticky section row. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1f25);--soft:light-dark(#f6f6f8,#262930);--ink:light-dark(#2a2d34,#ecedf1);--mute:light-dark(#686b79,#a7aab6);--line:light-dark(#e3e3e8,#363943);--pink:#ff5fa2;--amber:#ffb347;--gold:#ffd23f;--deep:#2a2d34;--pinkink:light-dark(#c2185b,#ff8fbe);--tint:light-dark(#fff1f7,#3a2731);--grad:linear-gradient(90deg,#ff5fa2,#ff9a6a 55%,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--pinkink)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-bottom:26px}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
+.kicker{font-size:14px;color:#ffc2dc;font-weight:500;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:600;max-width:20ch;line-height:1.08}
+.hero .sub{color:#c9cad3;font-size:17px;margin:16px 0 26px;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:34px}
+.facts div{font-size:14px;color:#c9cad3}
+.facts b{display:block;font-size:28px;color:#fff;font-weight:600;line-height:1.2}
+.planner{background:#33363e;border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.planner h2{font-size:20px;color:#fff;margin-bottom:4px}
+.planner .hint{color:#b3b5bf;font-size:14px;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.step{font:inherit;text-align:left;cursor:pointer;background:#2a2d34;color:#e8e8ec;border:1px solid #474a54;border-radius:10px;padding:12px;min-height:44px;transition:border-color .2s,background .2s}
+.step small{display:block;color:#b3b5bf;font-size:13px}
+.step span{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-top:2px}
+.step[aria-selected=true]{border-color:var(--pink);background:#3d2f38}
+.step:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timebar{position:relative;height:30px;margin:18px 0 6px;border-radius:6px;background:#2a2d34;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;opacity:.35;transition:opacity .2s;border-right:2px solid #33363e}
+.seg.on{opacity:1}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:#9a9ca7}
+.detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px;background:#2a2d34;border-radius:10px;padding:clamp(16px,2vw,24px)}
+.detail h3{color:#fff;font-size:22px;margin-bottom:6px}
+.detail .goal{color:#ffc2dc;font-size:15px;margin-bottom:12px}
+.detail ul{margin:0;padding-left:18px;color:#dcdde3;font-size:15px}
+.detail li{margin-bottom:6px}
+.meta dt{font-size:13px;color:#9a9ca7;margin-top:10px}
+.meta dd{margin:0;font-size:15px;color:#fff}
+.sample{display:inline-block;margin-top:14px;font-size:13px;color:#b3b5bf}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <p class="kicker">Portfolio case study · Adina Necula, Learning &amp; Development Specialist</p>
+    <h1>A 12-month graduate pathway for a global investment bank</h1>
+    <p class="sub">How I would design an early-careers programme that turns a new graduate class into confident, connected contributors, with one experience across three hubs and clear evidence of impact.</p>
+    <div class="facts">
+      <div><b>60</b>graduates per class</div>
+      <div><b>3</b>hubs: London, New York, Tokyo</div>
+      <div><b>4</b>divisions</div>
+      <div><b>12</b>months, plus pre-boarding</div>
+    </div>
+
+    <section class="planner" aria-labelledby="pt">
+      <h2 id="pt">The pathway at a glance</h2>
+      <p class="hint">Choose a phase to see its goal, formats and milestone.</p>
+      <div class="steps" role="tablist" id="steps"></div>
+      <div class="timebar" id="bar" aria-hidden="true"></div>
+      <div class="ticks" aria-hidden="true"><span>−2 mo</span><span>Start</span><span>Month 3</span><span>Month 6</span><span>Month 9</span><span>Month 12</span></div>
+      <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+      <span class="sample">Fictional client. All figures on this page are illustrative.</span>
+    </section>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--tint);color:var(--pinkink)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#need">The need</a><a href="#week">Induction week</a><a href="#curriculum">Core curriculum</a><a href="#session">Featured session</a><a href="#support">Support</a><a href="#digital">Digital layer</a><a href="#partners">Partners</a><a href="#impact">Measuring impact</a><a href="#decisions">Design decisions</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.finds{display:grid;gap:12px}
+.find{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:10px;padding:14px 16px}
+.find b{font-size:30px;font-weight:600;color:var(--pinkink);white-space:nowrap}
+.find span{font-size:15px}
+.method{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px;padding:0;list-style:none}
+.method li{background:var(--tint);color:var(--pinkink);font-size:14px;padding:6px 12px;border-radius:20px}
+.principles{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:30px}
+.principles div{border-top:4px solid transparent;border-image:var(--grad) 1;padding-top:12px}
+.principles h3{font-size:17px;margin-bottom:4px}
+.principles p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="need"><div class="wrap">
+  <h2>The need: strong graduates, slow to find their feet</h2>
+  <p class="lede">The bank recruits excellent graduates, but technical training alone wasn't turning them into confident contributors. Before designing anything, I would find out why.</p>
+  <div class="two">
+    <div>
+      <h3>How I'd find out</h3>
+      <ul class="method"><li>Interviews with 8 desk heads</li><li>Survey of last year's class</li><li>Focus groups in each hub</li><li>Conversations with HR Business Partners</li><li>Exit and retention data</li></ul>
+      <p>The pattern I'd expect to find: graduates leave induction knowing the products, but not how to work on a desk. They hesitate to ask questions, feel disconnected from their class once rotations begin, and their experience depends heavily on which manager they get.</p>
+      <p>So the real problem is less about knowledge and more about confidence, belonging and consistency. That shapes every design choice that follows.</p>
+    </div>
+    <div class="finds" aria-label="Illustrative discovery findings">
+      <div class="find"><b>9 mo</b><span>average time until a graduate contributes independently on a desk</span></div>
+      <div class="find"><b>1 in 5</b><span>graduates leave within 18 months, most citing isolation or unclear progression</span></div>
+      <div class="find"><b>58%</b><span>say they held back a question in their first month for fear of looking inexperienced</span></div>
+      <div class="find"><b>3</b><span>hubs running induction separately, each with its own content and quality</span></div>
+      <p class="note">Illustrative findings for this fictional case.</p>
+    </div>
+  </div>
+  <div class="principles">
+    <div><h3>Belonging first</h3><p>Connection to the class and the firm starts before day one and lasts the full year.</p></div>
+    <div><h3>Practice over presentation</h3><p>Graduates rehearse real desk situations rather than listen to slides.</p></div>
+    <div><h3>Managers multiply learning</h3><p>Simple tools help every manager support growth, whoever the graduate works for.</p></div>
+    <div><h3>One global class</h3><p>A shared design delivered locally, so London, New York and Tokyo feel like one programme.</p></div>
+    <div><h3>Measure what matters</h3><p>Success is judged on readiness, retention and time to contribution, not just attendance.</p></div>
+  </div>
+</div></section>
+
+<style>
+.alt{background:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.day h3{font-size:16px;padding:12px 14px;background:var(--deep);color:#fff}
+.day h3 small{display:block;font-size:13px;font-weight:400;color:#ffc2dc}
+.slot{padding:12px 14px;border-top:1px solid var(--line);flex:1}
+.slot:first-of-type{border-top:0}
+.slot .when{font-size:13px;color:var(--mute)}
+.slot b{display:block;font-size:15px;font-weight:600;line-height:1.35;margin:2px 0 4px}
+.slot p{font-size:14px;margin:0 0 6px;color:var(--mute)}
+.by{display:inline-block;font-size:13px;font-weight:500;padding:2px 8px;border-radius:10px}
+.by-v{background:#fff0e3;color:#a14a00}.by-h{background:var(--tint);color:var(--pinkink)}.by-l{background:#e9eefb;color:#2f4fa8}
+:root[data-theme=dark] .by-v{background:#3d2c1e;color:#ffbf8a}:root[data-theme=dark] .by-l{background:#232c45;color:#a9bfff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .by-v{background:#3d2c1e;color:#ffbf8a}:root:not([data-theme=light]) .by-l{background:#232c45;color:#a9bfff}}
+.eve{font-size:13px;padding:10px 14px;background:var(--soft);color:var(--mute)}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;align-items:center}
+@media(max-width:980px){.week{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+</style>
+<section class="band alt" id="week"><div class="wrap">
+  <h2>Induction week: five days that set the tone for the year</h2>
+  <p class="lede">All 60 graduates start together in London. Mornings build foundations; afternoons build connection and confidence. By Friday, every graduate knows their class, their buddy and how their year will run.</p>
+  <div class="week" id="weekgrid"></div>
+  <div class="keyrow"><span class="note">Delivered by:</span><span class="by by-h">In-house team</span><span class="by by-l">Firm leaders</span><span class="by by-v">Specialist vendor</span></div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.legend button{font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.legend button i{width:12px;height:12px;border-radius:50%;flex:none}
+.legend button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.legend button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.who-line{font-size:14px;color:var(--mute);margin:-8px 0 18px;min-height:22px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.mo{background:var(--soft);border-radius:12px;padding:14px;border-top:5px solid var(--c);transition:opacity .2s;display:flex;flex-direction:column}
+.mo.dim{opacity:.22}
+.mo .m{font-size:13px;color:var(--mute);font-weight:500}
+.mo .s{font-size:13px;font-weight:600;color:var(--c2)}
+.mo b{font-size:15px;font-weight:600;line-height:1.35;margin:4px 0 6px}
+.mo p{font-size:14px;color:var(--mute);margin:0}
+.mo a{font-size:13px;margin-top:8px;font-weight:500}
+.mo.ind{background:var(--deep);color:#fff;border-top-color:#9a9ca7}
+.mo.ind p,.mo.ind .m{color:#c9cad3}
+</style>
+<section class="band" id="curriculum"><div class="wrap">
+  <h2>Core curriculum: one half-day a month, in a deliberate order</h2>
+  <p class="lede">From month 2, the whole class meets online for a half-day each month, across all three hubs, then goes back to their desks. Each session is timed to the moment graduates need it, so the order matters as much as the content.</p>
+  <div class="legend" id="legend" aria-label="Filter by strand"></div>
+  <p class="who-line" id="whoLine" aria-live="polite"></p>
+  <div class="cal" id="cal"></div>
+  <p class="note" style="margin-top:14px">Choose a strand to highlight its sessions across the year.</p>
+</div></section>
+
+<style>
+.session{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.flow td:first-child{white-space:nowrap;font-weight:600;color:var(--pinkink);width:88px}
+.flow td:nth-child(2){font-weight:600;width:28%}
+.side-card{background:var(--bg);border-radius:12px;padding:20px}
+.side-card h3{font-size:17px;margin-bottom:8px}
+.side-card ul{margin:0 0 18px;padding-left:18px;font-size:15px}
+.quote{border-left:4px solid var(--pink);padding:4px 0 4px 14px;font-size:15px;color:var(--mute);margin:0}
+@media(max-width:860px){.session{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="session"><div class="wrap">
+  <h2>Featured session: Speaking up with confidence</h2>
+  <p class="lede">A 90-minute facilitated workshop from the core curriculum, designed in full. It tackles the finding that most graduates hold back questions in their first month, which in a bank is a risk issue as well as a learning one.</p>
+  <div class="session">
+    <div class="scroll">
+      <table class="flow stack">
+        <thead><tr><th>Time</th><th>Activity</th><th>What happens</th></tr></thead>
+        <tbody id="flow"></tbody>
+      </table>
+    </div>
+    <aside class="side-card">
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Explain why capable people stay silent at work</li>
+        <li>Use a simple three-step structure to raise a concern or question</li>
+        <li>Give and receive feedback in a practised, realistic conversation</li>
+      </ul>
+      <h3>The psychology behind it</h3>
+      <ul>
+        <li><b>Psychological safety</b> (Edmondson): naming the fear makes it discussable</li>
+        <li><b>Self-efficacy</b> (Bandura): confidence grows through successful practice</li>
+        <li><b>Social proof</b>: the opening poll shows everyone hesitates</li>
+        <li><b>Implementation intentions</b>: a specific plan makes action more likely</li>
+      </ul>
+      <h3>From the facilitator guide</h3>
+      <p class="quote">During practice, walk between trios but don't step in. If a speaker freezes, ask the observer: "What did they do well so far?" Build confidence before correcting technique.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ring div{background:var(--bg);border-radius:12px;padding:18px;border:1px solid var(--line)}
+.ring .when{font-size:13px;color:var(--pinkink);font-weight:500}
+.ring h3{font-size:17px;margin:4px 0 6px}
+.ring p{font-size:15px;margin:0 0 8px}
+.ring .why{font-size:14px;color:var(--mute);margin:0}
+</style>
+<section class="band" id="support"><div class="wrap">
+  <h2>Support around every graduate, not only in the classroom</h2>
+  <p class="lede">Most learning happens on the desk. These five forms of support carry the programme between sessions and make the experience less dependent on luck.</p>
+  <div class="ring" id="ring"></div>
+</div></section>
+
+<style>
+.dig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px}
+.dig div{border-radius:12px;padding:18px;background:var(--bg)}
+.dig h3{font-size:17px;margin-bottom:6px}
+.dig p{font-size:15px;margin:0}
+.examples{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.examples a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid var(--pink);text-decoration:none;font-size:15px;font-weight:500}
+.examples a:hover,.examples a:focus-visible{background:var(--tint)}
+</style>
+<section class="band alt" id="digital"><div class="wrap">
+  <h2>A digital layer that keeps learning going between sessions</h2>
+  <p class="lede">Digital pieces prepare graduates before sessions and reinforce learning afterwards. AI speeds up production, and every output is reviewed by a person before graduates see it.</p>
+  <div class="dig">
+    <div><h3>“Your first week” module</h3><p>An interactive, mobile-friendly pre-boarding module that answers the questions graduates are too nervous to ask. Packaged as SCORM and tracked in the LMS.</p></div>
+    <div><h3>Microlearning videos</h3><p>Two- to three-minute AI-generated videos before each core session, such as how to prepare for a manager check-in.</p></div>
+    <div><h3>AI practice partner</h3><p>An optional space to rehearse difficult conversations before trying them for real. Scenarios are designed by L&amp;D, no client data is used, and it is never used to assess anyone.</p></div>
+    <div><h3>LMS learning pathway</h3><p>One pathway per graduate holds enrolments, completions and assessment results, feeding the impact dashboard.</p></div>
+  </div>
+  <div class="examples">
+    <span class="note">Examples of formats I've built:</span>
+    <a href="https://claude.ai/artifact/K129UvFzpJVWdxahKrBCB8">Interactive course: Spot the Phish</a>
+    <a href="https://share.synthesia.io/df385a53-c833-5600-a136-e531626f6dee">Video: spotting a phishing email</a>
+    <a href="https://share.synthesia.io/15e913a9-6c7f-575f-b737-9b0faa38227a">Video: preparing for a mid-year review</a>
+  </div>
+</div></section>
+
+<style>
+.raci td:not(:first-child),.raci th:not(:first-child){text-align:center}
+.raci td:first-child{font-weight:500}
+.tag{display:inline-block;min-width:30px;padding:2px 6px;border-radius:6px;font-weight:600;font-size:13px}
+.tA{background:var(--deep);color:#fff}.tR{background:var(--pink);color:#fff}.tC{background:var(--tint);color:var(--pinkink)}.tI{color:var(--mute)}
+.weights{display:grid;gap:10px;margin-top:8px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px}
+.w .track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.w .track i{display:block;height:100%;background:var(--grad)}
+.w b{text-align:right}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="partners"><div class="wrap">
+  <h2>Partners and stakeholders: clear roles, chosen with care</h2>
+  <p class="lede">The programme works only if everyone knows their part. External vendors deliver technical depth; the firm's own people deliver its culture.</p>
+  <div class="pgrid">
+    <div>
+      <h3 style="margin-bottom:10px">Who does what</h3>
+      <div class="scroll"><table class="raci stack">
+        <thead><tr><th>Activity</th><th>Talent Management</th><th>Learning Experience</th><th>HR Business Partners</th><th>Managers</th><th>Vendors</th></tr></thead>
+        <tbody id="raci"></tbody>
+      </table></div>
+      <p class="note" style="margin-top:10px">A accountable · R responsible · C consulted · I informed</p>
+    </div>
+    <div>
+      <h3>How I'd choose the technical training vendor</h3>
+      <p style="font-size:15px;color:var(--mute)">Brief, shortlist of three, then a pilot session scored by six graduates and two desk heads, then a contract with quarterly reviews.</p>
+      <div class="weights" id="weights"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.levels{display:grid;gap:10px;margin-bottom:34px}
+.lvl{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:16px;align-items:center;padding:14px 16px;border-radius:10px;background:var(--bg)}
+.lvl b{font-weight:600}
+.lvl span{font-size:15px}
+.lvl em{font-style:normal;text-align:right;font-weight:600;color:var(--pinkink);white-space:nowrap}
+.dash{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.pulse{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:78px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px}
+.prow .t{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.prow .t i{display:block;height:100%;background:var(--grad);border-radius:6px}
+.prow b{text-align:right}
+.kpis{display:grid;gap:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{color:var(--mute);font-size:14px}
+.kpi div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:2px}
+.kpi s{color:var(--mute);font-size:17px}
+.kpi b{font-size:26px;font-weight:600}
+@media(max-width:760px){.lvl{grid-template-columns:minmax(0,1fr)}.lvl em{text-align:left}.dash{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="impact"><div class="wrap">
+  <h2>Measuring impact: from attendance to business results</h2>
+  <p class="lede">Each level of evidence builds on the one before, following the Kirkpatrick model and Thalheimer's LTEM. Talent Management and desk heads agree the targets before launch.</p>
+  <div class="levels" id="levels"></div>
+  <div class="dash">
+    <div>
+      <h3 style="margin-bottom:6px">Belonging pulse through the year</h3>
+      <p class="note">Share of graduates who agree “I feel part of my class and my team”</p>
+      <div class="pulse" id="pulse"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <p class="note" style="margin-top:16px">Illustrative data showing how the dashboard would report to Talent Management each quarter.</p>
+</div></section>
+
+<style>
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dec div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.dec h3{font-size:17px;margin-bottom:6px}
+.dec p{font-size:15px;margin:0 0 8px}
+.dec .trade{font-size:14px;color:var(--mute);margin:0}
+footer{background:var(--deep);color:#c9cad3;position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
+footer h2{color:#fff;font-size:24px}
+footer p{font-size:15px}
+footer a{color:#ffc2dc}
+</style>
+<section class="band" id="decisions"><div class="wrap">
+  <h2>Design decisions and the trade-offs behind them</h2>
+  <p class="lede">Every programme involves choices. These are the ones I'd expect a Talent Management lead to challenge, and how I'd answer.</p>
+  <div class="dec" id="dec"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>About this case study</h2>
+  <p>Designed by Adina Necula, a Learning &amp; Development Specialist with a background in psychology. It draws on my experience designing and coordinating Ericsson's Graduate Programme for cohorts of 40 and leading learning programmes across 36 global locations at Buro Happold.</p>
+  <p>The client is fictional and every figure is illustrative. No employer's or client's materials were used.</p>
+</div></footer>
+
+<script>
+{
+const phases=[
+ {id:'pre',when:'8 weeks before start',name:'Pre-boarding',from:-2,to:0,color:'#ff5fa2',goal:'Arrive confident and already connected to the class.',items:['Welcome video from last year’s graduates','“Your first week” interactive module','Buddy introduced by email and video call','Online class meet-up across all three hubs','Practical hub: dress code, IT set-up, first-day timings'],owner:'Talent Management with Learning Experience',milestone:'90% complete pre-boarding before day one'},
+ {id:'ind',when:'Weeks 1–6',name:'Induction Academy',from:0,to:1.5,color:'#ff7a86',goal:'Build technical foundations and one class identity.',items:['Week 1 together in London for all 60 graduates','Weeks 2–6 in home hubs: markets, accounting and modelling with a specialist vendor','Risk and conduct culture with the firm’s own leaders','Team challenge presented to senior leaders in week 6'],owner:'Learning Experience, with vendor delivery',milestone:'Technical assessment and team challenge showcase'},
+ {id:'rot',when:'Months 2–6',name:'Rotations and core curriculum',from:1.5,to:6,color:'#ff9a6a',goal:'Learn how desks really work while staying connected.',items:['Two 10-week desk rotations','Monthly half-day core curriculum, online across hubs','Fortnightly learning circles of six graduates','Manager check-ins in weeks 2, 6 and 12'],owner:'Desk heads and managers, supported by Learning Experience',milestone:'Rotation feedback from each desk'},
+ {id:'chk',when:'Month 6',name:'Checkpoint and placement',from:6,to:6.6,color:'#ffb347',goal:'Agree strengths, development needs and the right team.',items:['Multi-rater feedback from both rotations','Development conversation with an HR Business Partner','Placement matching between graduate preferences and business needs','Mid-programme pulse survey'],owner:'Talent Management and HR Business Partners',milestone:'Every graduate placed in a permanent team'},
+ {id:'grad',when:'Months 7–12',name:'Consolidate and graduate',from:6.6,to:12,color:'#ffd23f',goal:'Grow into the role and give back to the next class.',items:['Role-specific learning planned with the manager','Stretch project with a business sponsor','Mentoring with a senior leader from another division','Graduation event, then becoming a buddy for the next class'],owner:'Managers, mentors and Learning Experience',milestone:'Graduation and readiness review'}
+];
+const steps=document.getElementById('steps'),bar=document.getElementById('bar'),detail=document.getElementById('detail');
+const span=14,pos=m=>((m+2)/span*100);
+steps.innerHTML=phases.map((p,i)=>`<button class="step" role="tab" id="tab-${p.id}" aria-controls="detail" aria-selected="false" data-i="${i}"><small>${p.when}</small><span>${p.name}</span></button>`).join('');
+bar.innerHTML=phases.map(p=>`<div class="seg" style="left:${pos(p.from)}%;width:${pos(p.to)-pos(p.from)}%;background:${p.color}"></div>`).join('');
+const btns=[...steps.children],segs=[...bar.children];
+function show(i){
+ const p=phases[i];
+ btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ segs.forEach((s,j)=>s.classList.toggle('on',j===i));
+ detail.setAttribute('aria-labelledby','tab-'+p.id);
+ detail.innerHTML=`<div><h3>${p.name}</h3><p class="goal">${p.goal}</p><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul></div><dl class="meta"><dt>When</dt><dd>${p.when}</dd><dt>Led by</dt><dd>${p.owner}</dd><dt>Milestone</dt><dd>${p.milestone}</dd></dl>`;
+}
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show(+b.dataset.i)});
+steps.addEventListener('keydown',e=>{const k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft')return;const cur=btns.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=(cur+(k==='ArrowRight'?1:-1)+btns.length)%btns.length;show(n);btns[n].focus();e.preventDefault()});
+show(1);
+
+const strands={
+ speak:{n:'Speaking up and feedback',c:'#ff5fa2',c2:'var(--pinkink)',who:'Facilitated by the in-house Learning Experience team'},
+ comm:{n:'Communication and influence',c:'#ff8a4c',c2:'light-dark(#b24a12,#ffab7d)',who:'In-house, with a specialist presentation-skills vendor'},
+ risk:{n:'Risk and conduct',c:'#3a8dde',c2:'light-dark(#1f5f9e,#8cc0f2)',who:'Firm leaders with Compliance colleagues'},
+ client:{n:'Client mindset',c:'#8e6bd8',c2:'light-dark(#5e3fa8,#bea8f0)',who:'Senior leaders from each division as guest speakers'},
+ well:{n:'Resilience and wellbeing',c:'#e0a800',c2:'light-dark(#8a6400,#ffd23f)',who:'An external wellbeing partner, with HR'},
+ digi:{n:'Digital and AI fluency',c:'#5b6070',c2:'light-dark(#3d414d,#c3c6d0)',who:'In-house, with the Technology team'}
+};
+const months=[
+ [2,'speak','Speaking up with confidence','Rotations begin and graduates sit on desks for the first time, when holding back is most likely.',1],
+ [3,'well','Managing workload and pressure','Timed to meet the expected dip in the belonging pulse as desk life gets real.'],
+ [4,'risk','Conduct dilemmas from real desks','Graduates have now seen real decisions, so the dilemmas feel concrete rather than theoretical.'],
+ [5,'comm','Presenting a recommendation','Practice just before the month-6 checkpoint, where graduates present to their reviewers.'],
+ [6,'speak','Giving and receiving feedback','Prepares graduates to hear and act on their multi-rater feedback at the checkpoint.'],
+ [7,'client','Understanding a client\u2019s problem','Graduates are now placed in permanent teams and closer to clients.'],
+ [8,'comm','Influencing without authority','They now work across teams and need to persuade people more senior than them.'],
+ [9,'digi','Using AI tools responsibly','With enough desk context, they can apply AI to real work, safely and within policy.'],
+ [10,'risk','Escalating early and learning from near misses','Revisits month 4 with nine months of experience to draw on.'],
+ [11,'client','Cross-division collaboration','Supports the stretch project, run with a sponsor from another part of the business.'],
+ [12,'well','Sustaining performance beyond year one','Before graduation, as they prepare to become buddies for the next class.']
+];
+const cal=document.getElementById('cal'),legend=document.getElementById('legend'),whoLine=document.getElementById('whoLine');
+cal.innerHTML='<div class="mo ind"><span class="m">Month 1</span><b>Induction Academy</b><p>Foundations, culture and the team challenge. See the induction week above.</p></div>'+months.map(m=>{const s=strands[m[1]];return `<div class="mo" data-s="${m[1]}" style="--c:${s.c};--c2:${s.c2}"><span class="m">Month ${m[0]}</span><span class="s">${s.n}</span><b>${m[2]}</b><p>${m[3]}</p>${m[4]?'<a href="#session">See the full session design</a>':''}</div>`}).join('');
+legend.innerHTML='<button type="button" data-s="all" aria-pressed="true">All strands</button>'+Object.entries(strands).map(([k,s])=>`<button type="button" data-s="${k}" aria-pressed="false"><i style="background:${s.c}"></i>${s.n}</button>`).join('');
+legend.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;
+ [...legend.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ [...cal.querySelectorAll('.mo[data-s]')].forEach(m=>m.classList.toggle('dim',k!=='all'&&m.dataset.s!==k));
+ cal.querySelector('.ind').classList.toggle('dim',k!=='all');
+ whoLine.textContent=k==='all'?'':strands[k].who;});
+
+const week=[
+ ['Monday','Arrive and connect',[['Morning','Welcome to the programme','Passes, laptops and a welcome from the Head of Graduate Programmes.','h'],['Afternoon','Meet your class and your buddy','Team formation activities, lunch with buddies, and a walk through the year ahead.','h']],'Evening: welcome dinner for the class'],
+ ['Tuesday','How the bank works',[['Morning','Divisions and the client journey','A panel of senior leaders on how the business serves its clients.','l'],['Afternoon','Markets foundations 1','Products, markets and how trading and banking fit together.','v']]],
+ ['Wednesday','Foundations and culture',[['Morning','Markets foundations 2','Accounting and modelling essentials, with practice exercises.','v'],['Afternoon','Risk and conduct culture','What good conduct looks like, told through real stories by firm leaders and Compliance.','l']]],
+ ['Thursday','Working on a desk',[['Morning','Life on a desk','Second-year analysts share what they wish they\u2019d known, with open questions.','h'],['Afternoon','Team challenge launch','A business sponsor briefs teams on the challenge they will present in week 6.','l']]],
+ ['Friday','Ready for the year',[['Morning','Team challenge workshop','Teams plan their approach, with coaching from the Learning Experience team.','h'],['Afternoon','Reflect and form learning circles','Each graduate joins a cross-hub learning circle and sets one goal for the first month.','h']],'Graduates return to their home hubs for weeks 2\u20136']
+];
+const byName={h:['by-h','In-house team'],l:['by-l','Firm leaders'],v:['by-v','Specialist vendor']};
+document.getElementById('weekgrid').innerHTML=week.map(d=>`<div class="day"><h3><small>${d[0]}</small>${d[1]}</h3>${d[2].map(s=>`<div class="slot"><span class="when">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p><span class="by ${byName[s[3]][0]}">${byName[s[3]][1]}</span></div>`).join('')}${d[3]?`<div class="eve">${d[3]}</div>`:''}</div>`).join('');
+
+const flow=[
+ ['0–10 min','Opening poll','Anonymous poll: “When did you last hold back a question?” Results shown live: almost everyone has.'],
+ ['10–25 min','Why we stay silent','Short input on psychological safety, then pairs share a moment they stayed quiet and what it cost.'],
+ ['25–45 min','A simple structure','Observe, impact, ask: a three-step way to raise a concern. Demonstrated by the facilitator and a second-year analyst.'],
+ ['45–75 min','Practice in trios','Realistic desk scenarios: a pricing error spotted, an unrealistic deadline, an unclear instruction from a senior. Roles rotate: speaker, receiver, observer with a feedback card.'],
+ ['75–85 min','Debrief','What made speaking up easier? The class builds a shared list of helpful habits.'],
+ ['85–90 min','Commitment','Each graduate writes one conversation to have this week. A reminder nudge arrives after seven days.']
+];
+document.getElementById('flow').innerHTML=flow.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const ring=[
+ ['Months 1–3','Buddy','A second-year analyst who answers everyday questions and makes introductions.','Why: belonging in the first weeks predicts whether graduates stay.'],
+ ['Months 4–12','Mentor','A senior leader from another division, meeting monthly.','Why: a wider network and an outside view of career options.'],
+ ['Whole year','Manager toolkit','A one-page guide with prompts for check-ins in weeks 2, 6 and 12.','Why: a consistent experience, whoever the manager is.'],
+ ['Fortnightly','Learning circles','Six graduates from different hubs who solve real problems together.','Why: peer learning and one global class, not three local ones.'],
+ ['Each quarter','Wellbeing check-in','A short conversation with HR, with signposting to support.','Why: high performance that lasts beyond the first year.']
+];
+document.getElementById('ring').innerHTML=ring.map(r=>`<div><span class="when">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><p class="why">${r[3]}</p></div>`).join('');
+
+const raci=[
+ ['Needs analysis and success measures','A','R','C','C','I'],
+ ['Programme design','C','A','C','C','C'],
+ ['Technical training delivery','I','A','I','I','R'],
+ ['Core curriculum facilitation','I','A','C','I','R'],
+ ['Rotations and placement','A','C','R','R','I'],
+ ['Evaluation and reporting','C','A','I','C','C']
+];
+document.getElementById('raci').innerHTML=raci.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td><span class="tag t${x}">${x}</span></td>`).join('')}</tr>`).join('');
+
+const weights=[['Quality and relevance to financial markets',30],['Facilitator expertise and engagement',25],['Delivery in London, New York and Tokyo',20],['Measurement and reporting',15],['Value for money',10]];
+document.getElementById('weights').innerHTML=weights.map(w=>`<div class="w"><span>${w[0]}</span><b>${w[1]}%</b><div class="track"><i style="width:${w[1]/30*100}%"></i></div></div>`).join('');
+
+const levels=[
+ ['Engagement','Attendance and completion of core sessions and digital modules','95%'],
+ ['Perception','Graduates rate sessions as useful for their work','4.3 / 5'],
+ ['Knowledge','Technical assessment passed at the first attempt','90%'],
+ ['Performance','Managers rate graduates “ready or above” at month 6','80%'],
+ ['Results','Graduates still with the bank at 18 months','90%']
+];
+document.getElementById('levels').innerHTML=levels.map(l=>`<div class="lvl"><b>${l[0]}</b><span>${l[1]}</span><em>Target ${l[2]}</em></div>`).join('');
+
+const pulse=[['Week 2',72],['Week 6',79],['Month 3',74],['Month 6',81],['Month 9',85],['Month 12',88]];
+document.getElementById('pulse').innerHTML=pulse.map(p=>`<div class="prow"><span>${p[0]}</span><div class="t"><i style="width:${p[1]}%"></i></div><b>${p[1]}%</b></div>`).join('')+'<p class="note">The dip at month 3 is expected as rotations begin; learning circles are timed to meet it.</p>';
+
+const kpis=[['Time to independent contribution','9 months','6 months'],['Retention at 18 months','80%','90%'],['Managers using the check-in prompts','—','85%']];
+document.getElementById('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><small>${k[0]}</small><div><s>Baseline ${k[1]}</s><b>Target ${k[2]}</b></div></div>`).join('');
+
+const dec=[
+ ['One shared week in London','All 60 graduates start together before returning to their hubs.','Trade-off: travel cost, in return for a single class identity that lasts all year.'],
+ ['Monthly half-days, not long blocks','Core curriculum runs online for half a day each month.','Trade-off: less time together in a room, but graduates stay on desks and the business supports the programme.'],
+ ['Vendors for depth, the firm for culture','Specialists teach markets and modelling; the bank’s own leaders teach conduct and ways of working.','Trade-off: more coordination, but expertise and authenticity where each matters most.'],
+ ['AI for practice, never for assessment','The AI practice partner is optional and private.','Trade-off: less data collected, but graduates rehearse honestly and build confidence safely.']
+];
+document.getElementById('dec').innerHTML=dec.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p><p class="trade">${d[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

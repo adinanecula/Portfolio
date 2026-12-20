@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Learning Journey · Case Study</title>
+<meta name="claude:search" content="An interactive portfolio case study of a seven-phase, self-paced AI learning journey for Microsoft Copilot and Claude, designed for a small UK consultancy. Rounded bento cards with big numbers in charcoal, pink and yellow; visitors pick a starting mindset, open each phase, compare prompting with agents, and read the design principles and outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, human; a designer explaining her own work
+   IDEA: a bento board of facts and insights, like a research readout, where each card opens a piece of the journey
+   PICTURE: large thin numerals on rounded cards; charcoal, pink gradient and yellow tiles; a donut of the phases
+   COLOUR and TYPE: CV palette, charcoal #2a2d34, pink #ff5fa2, coral #ff9a6a, yellow #ffd23f, deep pink #c2185b; Poppins 300 numerals
+   LAYOUT: 1180px column on soft grey; 4-column card grid that stacks to 2 then 1 */
+:root{color-scheme:light dark;--bg:light-dark(#ececee,#141518);--card:light-dark(#fbfbfc,#22242a);--ink:light-dark(#2a2d34,#f1f1f4);--muted:light-dark(#5f6170,#b3b5c0);--char:#2a2d34;--pink:#ff5fa2;--yel:#ffd23f;--deep:light-dark(#c2185b,#ff8fbd);--grad:linear-gradient(120deg,#ff5fa2,#ff9a6a 55%,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c{background:var(--card);border-radius:28px;padding:clamp(20px,2.4vw,30px);position:relative}
+.c.dark{background:var(--char);color:#f1f1f4}.c.pink{background:var(--grad);color:#2a2d34}.c.yel{background:var(--yel);color:#2a2d34}
+.num{font-weight:300;font-size:clamp(56px,7vw,92px);line-height:.95;letter-spacing:-2px}
+.dark .num{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx{position:absolute;top:22px;right:26px;font-size:13px;color:var(--muted)}.dark .idx{color:#9fa1ab}
+.lab{font-size:17px;font-weight:500;margin-top:14px;line-height:1.3}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px}
+.sec{margin:clamp(36px,5vw,64px) 0 16px}
+.sec h2{font-size:clamp(28px,3.6vw,40px)}
+.sec p{color:var(--muted);max-width:64ch;font-size:17px;margin:.5em 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{grid-column:span 4;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;min-height:340px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:600;letter-spacing:-1px;margin:.3em 0 .35em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9cad2;font-size:17px;margin:0;max-width:52ch}
+.facts{display:grid;gap:10px}
+.facts div{border-top:1px solid #454852;padding-top:10px;font-size:15px;color:#e4e5ea}
+.facts b{display:block;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--yel)}
+@media(max-width:900px){.hero{grid-column:span 2;grid-template-columns:1fr}}@media(max-width:520px){.hero{grid-column:span 1}}
+</style>
+<section class="grid" aria-label="Overview">
+  <div class="c dark hero">
+    <div>
+      <div class="eyebrow" style="color:var(--yel)">CASE STUDY · AI ADOPTION · LEARNING DESIGN</div>
+      <h1>Not a course to complete. <span>A space to explore.</span></h1>
+      <p>How I designed and built a self-paced AI learning journey that helped a small team start using Microsoft Copilot and Claude in their real work, built around how people actually adopt new tools, not how they are told to.</p>
+    </div>
+    <div class="facts">
+      <div><b>ORGANISATION</b>UK mentoring and inclusion consultancy</div>
+      <div><b>AUDIENCE</b>Operations, Marketing and Finance colleagues</div>
+      <div><b>MY ROLE</b>Needs analysis, learning design and build</div>
+      <div><b>FORMAT</b>Self-paced interactive HTML, 2026</div>
+    </div>
+  </div>
+  <div class="c"><span class="idx">01</span><div class="num">7</div><div class="lab">Self-paced<br>phases</div></div>
+  <div class="c dark"><span class="idx">02</span><div class="num">2</div><div class="lab">AI tools, side by side:<br>Copilot and Claude</div></div>
+  <div class="c"><span class="idx">03</span><div class="num">~20</div><div class="lab">Colleagues in<br>the team</div></div>
+  <div class="c"><span class="idx">04</span><div class="num">30<span style="font-size:.45em;letter-spacing:0">–45</span></div><div class="lab">Minutes per<br>lesson</div></div>
+</section>
+
+<style>
+.ins{grid-template-columns:2fr 1fr 1fr;margin-top:16px}
+.ins .c{min-height:380px;display:flex;flex-direction:column}
+.big{font-weight:300;font-size:clamp(72px,10vw,150px);line-height:.9;letter-spacing:-3px;margin:28px 0 18px}
+.ins .say{font-size:clamp(20px,2.2vw,28px);font-weight:500;line-height:1.3;max-width:24ch}
+.ins small{display:block;margin-top:auto;padding-top:18px;font-size:14px;opacity:.85}
+.track{height:12px;border-radius:99px;background:rgba(42,45,52,.18);margin-top:22px;overflow:hidden}
+.track i{display:block;height:100%;width:20%;border-radius:99px;background:#2a2d34}
+.dots{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 22px}
+.dots span{width:38px;height:38px;border-radius:50%;background:var(--grad)}
+.mid{font-weight:300;font-size:clamp(56px,6vw,84px);line-height:1;letter-spacing:-2px;margin-top:24px}
+.donut{width:min(190px,70%);aspect-ratio:1;margin:18px auto 14px;display:block}
+@media(max-width:900px){.ins{grid-template-columns:1fr 1fr}.ins .c:first-child{grid-column:span 2}}@media(max-width:520px){.ins{grid-template-columns:1fr}.ins .c:first-child{grid-column:span 1}}
+</style>
+<section class="grid ins" aria-label="Design insights">
+  <div class="c pink">
+    <div class="eyebrow">INSIGHT 01 · THE SUCCESS MEASURE</div>
+    <div class="big">20 min</div>
+    <div class="say">saved on one real task this week is enough. That is a legitimate outcome.</div>
+    <div class="track" aria-hidden="true"><i></i></div>
+    <small>Small wins build self-efficacy, so the journey sets the bar low and real.</small>
+  </div>
+  <div class="c dark">
+    <div class="eyebrow" style="color:#c9cad2">INSIGHT 02</div>
+    <div class="mid">6</div>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="say" style="font-size:20px">starting points, every one valid, including discomfort.</div>
+  </div>
+  <div class="c yel">
+    <div class="eyebrow">INSIGHT 03</div>
+    <svg class="donut" id="donut" viewBox="0 0 120 120" role="img" aria-label="About 19.5 hours of content split across seven phases"></svg>
+    <div class="say" style="font-size:20px">hours of content, but any phase can be the first.</div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.two .c p{margin:.6em 0 0;color:var(--muted);font-size:17px}
+.quote{font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.35}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">THE PROBLEM</div><h2>Most training is built to be finished.</h2></div>
+<section class="two">
+  <div class="c">
+    <p style="margin-top:0">People weren't engaging with AI training. I realised the barrier wasn't skill. It was confidence: uncertainty about whether AI was relevant to their role, worry about getting it wrong, and no time for "another training programme".</p>
+    <p>So the brief changed. Instead of a course that teaches features, I needed a space that meets people where they are, links every lesson to real tasks, and makes it safe to try.</p>
+  </div>
+  <div class="c dark"><div class="quote">"If you try one thing this week and it saves you 20 minutes, the journey has done its job."</div><p style="color:#b3b5c0;font-size:14px;margin-top:14px">From the journey's introduction: the success measure I gave learners</p></div>
+</section>
+
+<style>
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{background:var(--card);border:0;border-radius:22px;padding:20px;text-align:left;font-size:16px;font-weight:500;min-height:100px;transition:transform .15s,background .2s}
+.st:hover{transform:translateY(-2px)}
+.st[aria-pressed=true]{background:var(--char);color:#fff}
+.answer{margin-top:12px;border-radius:28px;padding:26px 28px;background:var(--grad);color:#2a2d34;min-height:120px}
+.answer b{display:block;font-size:22px;font-weight:600;margin-bottom:6px}
+.fine{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.starts{grid-template-columns:1fr 1fr}}@media(max-width:520px){.starts{grid-template-columns:1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">DESIGN CHOICE 01</div><h2>Start where people are.</h2><p>Before any content, the journey asks: "Which of these sounds most like you right now?" Each answer gets a direct, honest response and a suggested path. Try it.</p></div>
+<div class="starts" id="starts"></div>
+<div class="answer" id="answer" aria-live="polite"><b>Choose a starting point.</b>Every starting point is treated as valid, including discomfort.</div>
+<p class="fine">Wording adapted from the original journey, with organisation details removed.</p>
+
+<style>
+.ph7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph{background:var(--card);border:0;border-radius:22px;padding:18px 20px;text-align:left;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.ph small{font-size:13px;color:var(--muted)}
+.ph strong{font-size:18px;font-weight:600;line-height:1.2}
+.ph span{font-size:13px;color:var(--deep);font-weight:600}
+.ph[aria-pressed=true]{background:var(--char);color:#fff}.ph[aria-pressed=true] small{color:#b3b5c0}.ph[aria-pressed=true] span{color:var(--yel)}
+.ph.end{background:var(--yel);color:#2a2d34;cursor:default}.ph.end span{color:#2a2d34}
+.detail{margin-top:12px}
+.detail h3{font-size:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{font-size:13px;font-weight:500;background:var(--bg);border-radius:99px;padding:4px 12px}
+.detail p{margin:.4em 0 0;max-width:74ch;color:var(--muted)}
+.detail .why{color:var(--deep);font-weight:600}
+@media(max-width:900px){.ph7{grid-template-columns:1fr 1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">THE STRUCTURE</div><h2>Seven phases. Two tools. One team.</h2><p>Each phase stands alone, so people enter where their questions are. Copilot and Claude run side by side, because the real question is which one helps with the task in front of you. Select a phase.</p></div>
+<div class="ph7" id="ph7"></div>
+<div class="c detail" id="detail" aria-live="polite"></div>
+
+<style>
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp h3{font-size:20px}.cmp .sub{font-weight:600;margin:4px 0 12px}
+.cmp ol{margin:0;padding-left:20px}
+.cmp .c.dark .sub{color:var(--yel)}.cmp .c:not(.dark) .sub{color:var(--deep)}
+.types{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.tb{border:0;border-radius:99px;background:var(--card);padding:11px 18px;font-weight:500;min-height:44px}
+.tb[aria-pressed=true]{background:var(--char);color:#fff}
+.tout{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center}
+.tout p{margin:.3em 0 0;color:var(--muted)}
+.meter{height:14px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .5s}
+@media(max-width:700px){.cmp,.tout{grid-template-columns:1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">INSIDE A PHASE · PHASE 06</div><h2>Agents, explained without the fear.</h2><p>"Autonomous" was the most anxiety-inducing word in the programme. So the Agents phase opens with an honest acknowledgement: an agent works between human moments, which makes the review step more important, not less.</p></div>
+<div class="cmp">
+  <div class="c"><h3>Standard Copilot or Claude</h3><div class="sub">You prompt. It answers. You decide.</div><ol><li>You ask a question</li><li>It generates a response</li><li>You read it and decide what to do</li><li>You prompt again for the next step</li></ol></div>
+  <div class="c dark"><h3>An AI agent</h3><div class="sub">You set the goal. It works. You review.</div><ol><li>You describe the goal</li><li>It plans the steps needed</li><li>It carries out each step</li><li>It delivers a result: you review and approve</li></ol></div>
+</div>
+<div class="types" role="group" aria-label="Agent types">
+  <button class="tb" type="button" data-t="0" aria-pressed="true">Type 1 · Answers</button>
+  <button class="tb" type="button" data-t="1" aria-pressed="false">Type 2 · Completes tasks</button>
+  <button class="tb" type="button" data-t="2" aria-pressed="false">Type 3 · Works towards a goal</button>
+</div>
+<div class="c tout" id="tout" aria-live="polite"></div>
+
+<style>
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prin .c h3{font-size:19px;margin:10px 0 6px}
+.prin .c p{margin:0;color:var(--muted);font-size:15.5px}
+.prin .c.dark p{color:#c9cad2}.prin .c.pink p,.prin .c.yel p{color:#2a2d34}
+.prin .n{font-weight:300;font-size:40px;line-height:1}
+@media(max-width:900px){.prin{grid-template-columns:1fr 1fr}}@media(max-width:520px){.prin{grid-template-columns:1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">DESIGN PRINCIPLES</div><h2>The psychology behind it.</h2></div>
+<section class="prin">
+  <div class="c"><div class="n">01</div><h3>Small wins build confidence</h3><p>Self-efficacy grows through early success, so the bar is one useful thing this week, in lessons of 30 to 45 minutes.</p></div>
+  <div class="c dark"><div class="n">02</div><h3>Relevance drives motivation</h3><p>Examples are mapped to each team's real tasks: research, feedback analysis, bookings, reports. Nobody learns AI in the abstract.</p></div>
+  <div class="c"><div class="n">03</div><h3>Choice, not compulsion</h3><p>People choose their entry point and their pace. Autonomy is a core need in self-determination theory.</p></div>
+  <div class="c yel"><div class="n">04</div><h3>Safety before speed</h3><p>A data privacy protocol comes before any client information is uploaded, and human review is part of every workflow.</p></div>
+  <div class="c"><div class="n">05</div><h3>Judgement stays human</h3><p>Phase 05 sets out where AI falls short, and why matching, proposals, financial decisions and client relationships need a person.</p></div>
+  <div class="c pink"><div class="n">06</div><h3>Mind the mind</h3><p>Phase 07 covers why fluent AI output feels true, how judgement can drift, and six practices to stay in control of your own thinking.</p></div>
+</section>
+
+<style>
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.out .c{min-height:220px}
+.out h3{font-size:22px;margin:18px 0 8px}
+.out p{margin:0;font-size:15.5px}
+.out .c:not(.dark):not(.pink):not(.yel) p{color:var(--muted)}.out .c.dark p{color:#c9cad2}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.learn h3{font-size:20px;margin-bottom:10px}
+.learn ul{margin:0;padding-left:20px;color:var(--muted)}.learn .dark ul{color:#c9cad2}
+.learn li{margin-bottom:8px}
+@media(max-width:900px){.out,.learn{grid-template-columns:1fr}}
+</style>
+<div class="sec"><div class="eyebrow" style="color:var(--deep)">WHAT CHANGED</div><h2>From training to everyday use.</h2></div>
+<section class="out">
+  <div class="c dark"><span class="eyebrow" style="color:var(--yel)">OUTCOME 01</span><h3>Copilot and Claude in daily work</h3><p>I led the team's adoption of both tools, with clear guidance on which tool suits which task.</p></div>
+  <div class="c pink"><span class="eyebrow">OUTCOME 02</span><h3>Claude Team, company-wide</h3><p>After I presented a Content Design Strategy to senior leadership, the company adopted Claude Team.</p></div>
+  <div class="c"><span class="eyebrow" style="color:var(--deep)">OUTCOME 03</span><h3>Agents in practice</h3><p>With a colleague, I built a mentor and mentee matching agent in Copilot Studio, and automated personalised participant emails with Power Automate.</p></div>
+</section>
+<section class="learn">
+  <div class="c"><h3>What I learned</h3><ul><li>Adoption is an emotional process before it is a technical one, so the design names the discomfort openly.</li><li>"Which tool, for which task?" was more useful than any feature tour.</li><li>Standalone phases respect people's time: anyone can start where their questions are.</li></ul></div>
+  <div class="c dark"><h3>What I would add next</h3><ul><li>A short confidence check before and after each phase, to measure the change rather than infer it.</li><li>A simple log of time saved on real tasks, shared by the team.</li><li>A monthly showcase where colleagues share one thing that worked.</li></ul></div>
+</section>
+
+<style>
+footer{margin-top:40px;padding:20px 4px 8px;font-size:13px;color:var(--muted)}
+</style>
+<footer>Case study by Adina Necula · Designed and built in 2026 · Organisation and client details removed; screens recreated for this case study.</footer>
+</div>
+
+<script>
+{
+const STARTS=[
+ ["\"I'm not sure AI is relevant to my role.\"","You are not alone.","Most people feel this before they see their own use cases. The journey maps both tools to Operations, Marketing and Finance tasks, so you see how it applies to your work, not someone else's."],
+ ["\"Honestly, this whole AI thing makes me uncomfortable.\"","A completely reasonable response.","The journey doesn't ask you to be enthusiastic. It asks one question: is any of this genuinely useful to me this week? Start there. Nothing more is required."],
+ ["\"I already use AI tools and want to go deeper.\"","Your experience is an asset.","Skip to Phase 03 for prompting, or Phase 06 for agents. Use the earlier phases as a reference library. Your pace, your path."],
+ ["\"What's the difference between Copilot and Claude?\"","One of the most useful questions right now.","Phase 01 introduces both tools side by side from the first lesson, and shows when to use each, and why the answer changes by task."],
+ ["\"I don't have time for another training programme.\"","Each phase stands alone.","Lessons take 30 to 45 minutes. If one thing from Phase 01 saves you 20 minutes this week, the journey has done its job."],
+ ["\"I'm curious and ready to explore.\"","Curiosity is the only prerequisite.","Start at Phase 01 and follow your questions. The prompt library in Phase 03 and the Agents phase are usually where things click."]];
+const PH=[
+ ["01","AI Foundations",2.5,"What AI and large language models are, in plain language. What using AI well means in a real working day, and a simple framework for spotting where AI genuinely helps. Copilot and Claude introduced side by side from lesson one.","Confidence starts with understanding, without jargon."],
+ ["02","Tools & Workspace",3,"Setting up Claude Projects and creating polished documents and tables. Copilot inside Outlook, Teams, Word, Excel and PowerPoint: what it does natively, and where Claude takes over.","Two tools, complementary strengths."],
+ ["03","Prompting Mastery",3,"A five-step prompting approach that works for both tools, how to iterate when the first result isn't right, and more advanced techniques. A shared prompt library, built by the team for the team.","Shared prompts turn individual tips into team practice."],
+ ["04","AI Applied",3.5,"A data privacy protocol before any client data goes near either tool. Using AI for research, discovery questions, and analysing feedback, bookings and programme results. Handing work from Copilot to Claude.","Real tasks, with safety built in first."],
+ ["05","Strategic Thinking",3,"Where AI genuinely helps and where it falls short. A decision framework rather than a comparison chart, steering a tool mid-task, and the irreplaceable role of human judgement.","Knowing the limits is part of using AI well."],
+ ["06","Agents",2.5,"What agents are, and what they can do today. Copilot Studio agents for structured Microsoft 365 workflows, Claude for complex reasoning, and a first agent built in 30 minutes, with a safety and accountability check before anything goes live.","Autonomy explained honestly, with the human review model kept."],
+ ["07","Your Brain on AI",2,"What happens inside us when we use AI: why well-written output feels true, how judgement can drift without us noticing, and six evidence-based practices to stay in control of our own thinking.","The tools are only half the story."]];
+const TYPES=[
+ ["Answers from a knowledge base","It retrieves and responds, but takes no actions. The most predictable and safest type to start with.","Example: an FAQ agent that answers team questions about a process from an approved document.",25],
+ ["Completes a defined workflow","It takes action: sends emails, updates spreadsheets, summarises meetings. Needs careful testing before use.","Example: an agent that produces structured notes after every team call.",60],
+ ["Plans and works towards a goal","It researches, decides, creates and reviews across several steps. The most powerful, with the highest risk of errors carrying forward. Human review is non-negotiable.","Example: reasoning through a set of profiles to propose matches, each with a rationale for a person to check.",92]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* donut: one segment per phase, sized by hours */
+const total=PH.reduce((a,p)=>a+p[2],0),R=46,C=2*Math.PI*R;let off=0;
+const cols=['#2a2d34','#3b3f49','#2a2d34','#3b3f49','#2a2d34','#3b3f49','#2a2d34'];
+$('donut').innerHTML=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(42,45,52,.15)" stroke-width="14"/>`+
+ PH.map((p,i)=>{const len=p[2]/total*C-2;const s=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${cols[i]}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=p[2]/total*C;return s}).join('')+
+ `<text x="60" y="66" text-anchor="middle" font-family="Poppins,sans-serif" font-size="22" font-weight="600" fill="#2a2d34">~${total}</text>`;
+
+$('starts').innerHTML=STARTS.map((s,i)=>`<button class="st" type="button" data-i="${i}" aria-pressed="false">${esc(s[0])}</button>`).join('');
+$('starts').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;
+ document.querySelectorAll('.st').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const s=STARTS[+b.dataset.i];$('answer').innerHTML=`<b>${esc(s[1])}</b>${esc(s[2])}`});
+
+$('ph7').innerHTML=PH.map((p,i)=>`<button class="ph" type="button" data-i="${i}" aria-pressed="${i===0}"><small>Phase ${p[0]}</small><strong>${esc(p[1])}</strong><span>~${p[2]} hrs</span></button>`).join('')+`<div class="ph end"><small style="color:#2a2d34">Total</small><strong>~${total} hours, any order</strong><span>Copilot + Claude</span></div>`;
+function phase(i){const p=PH[i];$('detail').innerHTML=`<h3>Phase ${p[0]} · ${esc(p[1])}</h3><div class="chips"><span class="chip">~${p[2]} hrs</span><span class="chip">Copilot</span><span class="chip">Claude</span></div><p>${esc(p[3])}</p><p class="why">Why: ${esc(p[4])}</p>`}
+$('ph7').addEventListener('click',e=>{const b=e.target.closest('button.ph');if(!b)return;
+ document.querySelectorAll('button.ph').forEach(x=>x.setAttribute('aria-pressed',x===b));phase(+b.dataset.i)});
+phase(0);
+
+function type(i){const t=TYPES[i];$('tout').innerHTML=`<div><b style="font-size:20px;font-weight:600">${esc(t[0])}</b><p>${esc(t[1])}</p><p>${esc(t[2])}</p></div><div><div style="font-size:14px;font-weight:600">Need for human review</div><div class="meter"><i style="width:${t[3]}%"></i></div></div>`}
+document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.setAttribute('aria-pressed',x===b));type(+b.dataset.t)}));
+type(0);
+}
+</script>
+</body>
+</html>
